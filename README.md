@@ -13,8 +13,9 @@ Notes, tasks, calendar, personal finances and social media content in one place,
 - **Today**: a daily overview with pending items, planned hours, overdue tasks and a quick-add field that understands natural language ("Review the script tomorrow at 2pm 1h30").
 - **Notes and tasks**: checklists, date, time, priority, time estimate, colored labels, attachments (images and files) and links shown with the site's title and icon.
 - **Calendar**: the whole month with each day's items. Double-click a day to create a task.
-- **Finances**: manually entered transactions, accounts and credit cards, installments, recurring entries, categories and statistics with charts. Nothing connects to your bank. Amounts are shown in the currency you choose: dollar ($), euro (€) or Brazilian real (R$).
+- **Finances**: manually entered transactions (type the amount as digits only: 1500 becomes 15.00), accounts and credit cards, installments, recurring entries, categories and statistics with charts. Nothing connects to your bank. Amounts are shown in the currency you choose: dollar ($), euro (€) or Brazilian real (R$).
 - **Content**: a pipeline for social media creators. Each piece moves through five stages (Idea, Recording/writing, Editing, Scheduled, Published), with colored channels, followers per channel, a publish date and notes. It is optional: turn it on in *Settings → Content*.
+- **Search everything**: the box at the top of the sidebar (or Ctrl+K) finds notes, tasks, transactions and content items; case and accents don't matter.
 - **On the desktop**: sticky notes and a task-list widget.
 - **Reminders**: a notification at the task's set time, a tray icon and an option to start with Windows.
 - **Backup**: export and import a `.zip` with all your data (content included) and attachments, verified before restoring.

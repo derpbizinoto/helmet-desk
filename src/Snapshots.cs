@@ -691,6 +691,42 @@ namespace HelmetDesk
                 Check("finanças: salvar cria a despesa paga de hoje (vírgula como decimal)", D.Transactions.Count == n0 + 1 && t1.Amount == 1234.56m
                     && t1.Kind == HelmetDesk.Core.Finance.TxKind.Expense && t1.Paid && t1.Date == DateTime.Today && !fv.PanelOpen);
 
+                // cents mask: only digits are typed and the last two are the cents
+                fv.NewTransaction();
+                await Snapshots.Idle(Dispatcher);
+                void TypeInto(TextBox tb, string text) => tb.RaiseEvent(new TextCompositionEventArgs(InputManager.Current.PrimaryKeyboardDevice,
+                    new TextComposition(InputManager.Current, tb, text)) { RoutedEvent = TextCompositionManager.PreviewTextInputEvent });
+                void PressKey(TextBox tb, Key key) => tb.RaiseEvent(new KeyEventArgs(Keyboard.PrimaryDevice, PresentationSource.FromVisual(tb), 0, key)
+                    { RoutedEvent = Keyboard.PreviewKeyDownEvent });
+                fv.TxAmount.Text = "";
+                foreach (var ch in "1500") TypeInto(fv.TxAmount, ch.ToString());
+                Check("finanças: máscara de centavos, 1 5 0 0 = 15,00", fv.TxAmount.Text == "15,00");
+                PressKey(fv.TxAmount, Key.Back);
+                Check("finanças: backspace tira o último dígito (1,50)", fv.TxAmount.Text == "1,50");
+                TypeInto(fv.TxAmount, ","); TypeInto(fv.TxAmount, "a"); TypeInto(fv.TxAmount, "-");
+                Check("finanças: vírgula, letra e sinal são ignorados no valor do lançamento", fv.TxAmount.Text == "1,50");
+                fv.TxAmount.SelectAll();
+                TypeInto(fv.TxAmount, "7");
+                Check("finanças: com tudo selecionado, digitar recomeça (0,07)", fv.TxAmount.Text == "0,07");
+                fv.ClosePanel();
+
+                // global search finds the transaction and opens it in its month
+                fv.PrevMonth_Click(null, null);
+                GlobalSearch.Text = "MERCADO teste";
+                ShowGlobalResults();
+                var txResult = _searchButtons.FirstOrDefault(b => b.Tag == t1);
+                Check("busca global: acha o lançamento (sem diferenciar maiúsculas)", txResult != null);
+                txResult?.RaiseEvent(new RoutedEventArgs(System.Windows.Controls.Primitives.ButtonBase.ClickEvent));
+                await Snapshots.Idle(Dispatcher);
+                Check("busca global: abre o lançamento no mês dele", fv.PanelOpen && fv.TxDesc.Text == "Mercado teste"
+                    && fv.Month == HelmetDesk.Core.Finance.FinanceService.MonthStart(t1.Date) && !GlobalSearchPopup.IsOpen);
+                fv.ClosePanel();
+                GlobalSearch.Text = "zzz-nada-assim";
+                ShowGlobalResults();
+                Check("busca global: sem resultados mostra aviso", _searchButtons.Count == 0 && GlobalResults.Children.Count == 1);
+                GlobalSearch.Text = "";
+                GlobalSearchPopup.IsOpen = false;
+
                 fv.NewTransaction();
                 fv.TxAmount.Text = "abc";
                 bool okBad = fv.SaveTx();

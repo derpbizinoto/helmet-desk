@@ -42,14 +42,23 @@ namespace HelmetDesk
         /// <summary>The panel was opened: loads conteudo.json the first time, then redraws.</summary>
         public void Activate()
         {
-            if (_data == null)
-            {
-                _data = ContentStore.Load(AppPaths.ContentFile, DateTime.Now, m => Log.Warn(m));
-                Log.Info($"Conteúdo: {_data.Channels.Count} canal(is), {_data.Items.Count} conteúdo(s)");
-            }
+            EnsureLoaded();
             FillStageCombo();
             Refresh();
         }
+
+        private void EnsureLoaded()
+        {
+            if (_data != null) return;
+            _data = ContentStore.Load(AppPaths.ContentFile, DateTime.Now, m => Log.Warn(m));
+            Log.Info($"Conteúdo: {_data.Channels.Count} canal(is), {_data.Items.Count} conteúdo(s)");
+        }
+
+        /// <summary>The content data for the global search (read from conteudo.json if the panel was not opened yet).</summary>
+        internal ContentData SearchData { get { EnsureLoaded(); return _data; } }
+
+        /// <summary>Global search: opens a content item's form (the panel is already showing).</summary>
+        internal void OpenFromSearch(ContentItem item) => OpenItemForm(item);
 
         /// <summary>Forgets the data in memory: the next <see cref="Activate"/> reads conteudo.json again (self-test cleanup).</summary>
         internal void Unload()

@@ -13,8 +13,9 @@ Notas, tarefas, calendário, finanças pessoais e conteúdo para redes sociais n
 - **Hoje**: resumo do dia com pendentes, horas planejadas, atrasadas e um campo de adição rápida que entende linguagem natural ("Revisar roteiro amanhã às 14h 1h30").
 - **Notas e tarefas**: checklist, data, horário, prioridade, tempo estimado, etiquetas coloridas, anexos (imagens e arquivos) e links com título e ícone do site.
 - **Calendário**: o mês inteiro, com os itens de cada dia. Clique duas vezes num dia para criar uma tarefa.
-- **Finanças**: lançamentos manuais, contas e cartões, parcelas, recorrentes, categorias e estatísticas com gráficos. Nada é conectado ao banco. Os valores aparecem na moeda que você escolher: real (R$), dólar (US$) ou euro (€).
+- **Finanças**: lançamentos manuais (o valor é digitado só com números: 1500 vira 15,00), contas e cartões, parcelas, recorrentes, categorias e estatísticas com gráficos. Nada é conectado ao banco. Os valores aparecem na moeda que você escolher: real (R$), dólar (US$) ou euro (€).
 - **Conteúdo**: uma esteira para quem cria para redes sociais. Cada conteúdo passa por cinco etapas (Ideia, Gravando/escrevendo, Editando, Programado, Publicado), com canais coloridos, seguidores por canal, data de publicação e notas. É opcional: ligue em *Configurações → Conteúdo*.
+- **Pesquisar tudo**: o campo no topo da barra lateral (ou Ctrl+K) acha notas, tarefas, lançamentos e conteúdos; maiúsculas e acentos não importam.
 - **Na área de trabalho**: notas adesivas e um widget com a lista de tarefas.
 - **Lembretes**: notificação na hora marcada da tarefa, ícone na bandeja e opção de iniciar com o Windows.
 - **Backup**: exporta e importa um `.zip` com todos os dados (inclusive os conteúdos) e anexos, conferido antes de restaurar.

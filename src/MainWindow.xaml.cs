@@ -177,6 +177,8 @@ namespace HelmetDesk
                 return;
             }
             if (e.Key == Key.B && Keyboard.Modifiers == ModifierKeys.Control) { ToggleSidebar(); e.Handled = true; return; }
+            if (e.Key == Key.K && Keyboard.Modifiers == ModifierKeys.Control) { FocusGlobalSearch(); e.Handled = true; return; }
+            if (GlobalSearchHasFocus) return; // the search box and its results handle Esc, Enter and the arrows
             if (_view == "finance")
             {
                 if (e.Key == Key.N && Keyboard.Modifiers == ModifierKeys.Control) { FinanceView.NewTransaction(); e.Handled = true; }

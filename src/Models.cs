@@ -332,13 +332,15 @@ namespace HelmetDesk
         /// <summary>Date used for week/month grouping.</summary>
         [JsonIgnore] public DateTime? GroupDate => IsNote ? (Date ?? CreatedAt.Date) : Date;
 
+        /// <summary>
+        /// The page's "Buscar…" filter, with the same rules as the global search (core/Search/SearchText.cs):
+        /// case and accents don't matter, and every word must appear in the title, text, label or checklist.
+        /// </summary>
         public bool Matches(string q)
         {
             if (string.IsNullOrWhiteSpace(q)) return true;
-            var c = CultureInfo.GetCultureInfo("pt-BR").CompareInfo;
-            const CompareOptions o = CompareOptions.IgnoreCase | CompareOptions.IgnoreNonSpace;
-            bool Has(string s) => !string.IsNullOrEmpty(s) && c.IndexOf(s, q.Trim(), o) >= 0;
-            return Has(Title) || Has(Body) || Has(LabelName) || Checklist.Any(x => Has(x.Text));
+            return HelmetDesk.Core.Search.SearchText.Score(HelmetDesk.Core.Search.SearchText.Words(q),
+                Title, Body, LabelName, string.Join("\n", Checklist.Select(x => x.Text))) >= 0;
         }
     }
 

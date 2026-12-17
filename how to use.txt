@@ -74,6 +74,12 @@ FEATURES
                       To be asked again: Settings > Confirm before deleting.
   • Sidebar ......... the button next to the name (or Ctrl+B) collapses it to icons only — hover
                       to see the name. When open, drag its edge to change the width.
+  • Search everything  the box at the top of the sidebar (or Ctrl+K): finds notes, tasks, Finances
+                      transactions and, when that panel is on, content items. Case and accents don't
+                      matter ("acai" finds "Açaí") and every word you type must appear.
+                      In Finances it looks at description, note, category, account and amount ("150").
+                      Arrows pick, Enter opens, Esc closes. Opening a transaction jumps to its month.
+                      The "Search…" box on the Notes and Tasks pages (Ctrl+F) still filters just that list.
 
 FINANCES (sidebar, below Calendar)
   Manual tracking: nothing is imported or synced with a bank.
@@ -81,7 +87,10 @@ FINANCES (sidebar, below Calendar)
                      transfers and adjustments), Current balance (starting balance + PAID transactions,
                      archived accounts left out) and Projected at month end (current balance + pending
                      up to the last day, overdue ones included).
-  • New transaction (button, or Ctrl+N on the page): starts on the amount; accepts 1234.56 · 1,234.56 · $50.
+  • New transaction (button, or Ctrl+N on the page): starts on the amount. Type only digits: the last
+                     two are the cents, no decimal point needed (1 5 0 0 → 15.00). Backspace removes the
+                     last digit. Pasting "1,234.56" or "$50" also works. In an account's starting balance
+                     and in "Check balance", the "-" key makes the amount negative.
                      Date = today, account = the last one used, Enter saves. A future date makes it "pending".
                      When you repeat a description you've used before, the app suggests the amount,
                      category and account of the last one.
@@ -144,7 +153,8 @@ TRAY AND STARTUP
   • Reminders: tasks with a time show a notification at that time.
 
 SHORTCUTS
-  Ctrl+N  new note/task     Ctrl+F  search     Ctrl+B  collapse/expand the sidebar
+  Ctrl+N  new note/task     Ctrl+F  search the page     Ctrl+K  search everything
+  Ctrl+B  collapse/expand the sidebar
   Esc     closes the editor (or cancels the delete confirmation)
 
 THEME (Settings > General > Theme)

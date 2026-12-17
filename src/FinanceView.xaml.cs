@@ -60,6 +60,16 @@ namespace HelmetDesk
         /// <summary>A form is open (false as soon as it starts closing).</summary>
         public bool PanelOpen => _panelWanted && Panel.Visibility == Visibility.Visible;
 
+        /// <summary>Global search: shows the transaction's month on the Transações tab and opens it for editing.</summary>
+        internal void OpenFromSearch(FinanceTransaction t)
+        {
+            TabTx.IsChecked = true;
+            Vm.Tab = "tx";
+            Vm.SetMonth(t.Date);
+            Refresh();
+            OpenTxForm(t);
+        }
+
         /// <summary>"+" / Ctrl+N: new transaction with the value focused.</summary>
         public void NewTransaction() => OpenTxForm(null);
 

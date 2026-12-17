@@ -734,6 +734,20 @@ namespace HelmetDesk.Core
             ["Entendi"] = "Got it",
             ["Mostrar o painel Conteúdo"] = "Show the Content panel",
             ["Esteira de produção para redes sociais, da ideia à publicação. Ao desligar, o painel sai da barra lateral e seus conteúdos continuam guardados."] = "Production pipeline for social media, from idea to published. When turned off, the panel leaves the sidebar and your content stays saved.",
+
+            // ---------- global search (sidebar, Ctrl+K) ----------
+            ["Pesquisar tudo… (Ctrl+K)"] = "Search everything… (Ctrl+K)",
+            ["Pesquisar tudo (Ctrl+K)"] = "Search everything (Ctrl+K)",
+            ["Pesquisar notas, tarefas e finanças"] = "Search notes, tasks and finances",
+            ["NOTAS"] = "NOTES",
+            ["TAREFAS"] = "TASKS",
+            ["FINANÇAS"] = "FINANCES",
+            ["CONTEÚDO"] = "CONTENT",
+            ["Sem descrição"] = "No description",
+            ["Nada encontrado para “{0}”."] = "Nothing found for “{0}”.",
+            ["Ver todos os {0} na página"] = "See all {0} on the page",
+            ["+ {0} resultado"] = "+ {0} result",
+            ["+ {0} resultados"] = "+ {0} results",
         };
     }
 }

@@ -250,6 +250,29 @@
                         </Button>
                     </Grid>
 
+                    <!-- global search (Ctrl+K): notes, tasks, finances and content; results in a popup (MainWindow.Search.cs) -->
+                    <Grid x:Name="GlobalSearchRow" DockPanel.Dock="Top" Margin="0,0,0,14" local:Ui.WideOnly="True">
+                        <TextBox x:Name="GlobalSearch" Tag="{local:Tr 'Pesquisar tudo… (Ctrl+K)'}" Padding="32,7,10,7"
+                                 TextChanged="GlobalSearch_Changed" PreviewKeyDown="GlobalSearch_KeyDown" GotKeyboardFocus="GlobalSearch_GotFocus"
+                                 AutomationProperties.Name="{local:Tr 'Pesquisar notas, tarefas e finanças'}"/>
+                        <local:Icon Data="{StaticResource I.Search}" Foreground="{StaticResource Text2}" Width="14" Height="14"
+                                    HorizontalAlignment="Left" Margin="11,0,0,0" IsHitTestVisible="False"/>
+                        <Popup x:Name="GlobalSearchPopup" PlacementTarget="{Binding ElementName=GlobalSearch}" Placement="Bottom" VerticalOffset="6"
+                               StaysOpen="False" AllowsTransparency="True" Focusable="False" Closed="GlobalSearchPopup_Closed">
+                            <Border Background="{StaticResource Elevated}" BorderBrush="{StaticResource Line}" BorderThickness="1" CornerRadius="10"
+                                    Padding="6" Margin="0,0,10,10" Width="380">
+                                <ScrollViewer VerticalScrollBarVisibility="Auto" MaxHeight="480" Focusable="False">
+                                    <StackPanel x:Name="GlobalResults" KeyboardNavigation.DirectionalNavigation="None"/>
+                                </ScrollViewer>
+                            </Border>
+                        </Popup>
+                    </Grid>
+                    <Button x:Name="GlobalSearchCompact" DockPanel.Dock="Top" Style="{StaticResource SideRowButton}" Click="GlobalSearchCompact_Click"
+                            Padding="0" Height="36" Margin="0,0,0,14" HorizontalContentAlignment="Center" local:Ui.Radius="8"
+                            ToolTip="{local:Tr 'Pesquisar tudo (Ctrl+K)'}" local:Ui.CompactOnly="True" Visibility="Collapsed">
+                        <local:Icon Data="{StaticResource I.Search}" Foreground="{StaticResource Text2}" Width="16" Height="16"/>
+                    </Button>
+
                     <StackPanel DockPanel.Dock="Bottom">
                         <!-- 1. today's pending tasks -->
                         <Border Background="{StaticResource Bg}" CornerRadius="10" Padding="14,12" Margin="0,0,0,8" local:Ui.WideOnly="True">
@@ -461,7 +484,7 @@
                                 <StackPanel Orientation="Horizontal">
                                     <RadioButton x:Name="StatusPending" Style="{StaticResource SegButton}" GroupName="st" Content="{local:Tr 'Pendentes'}" Tag="0" Checked="Status_Checked" IsChecked="True"/>
                                     <RadioButton Style="{StaticResource SegButton}" GroupName="st" Content="{local:Tr 'Concluídas'}" Tag="1" Checked="Status_Checked"/>
-                                    <RadioButton Style="{StaticResource SegButton}" GroupName="st" Content="{local:Tr 'Todas'}" Tag="2" Checked="Status_Checked"/>
+                                    <RadioButton x:Name="StatusAll" Style="{StaticResource SegButton}" GroupName="st" Content="{local:Tr 'Todas'}" Tag="2" Checked="Status_Checked"/>
                                 </StackPanel>
                             </Border>
                         </WrapPanel>

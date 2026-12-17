@@ -329,7 +329,7 @@
                             <StackPanel Style="{StaticResource Field}">
                                 <TextBlock Text="{local:Tr 'Valor'}" Style="{StaticResource FieldLabel}"/>
                                 <Grid>
-                                    <TextBox x:Name="TxAmount" FontSize="22" FontWeight="SemiBold" Padding="44,6,10,6" Tag="0,00"
+                                    <TextBox x:Name="TxAmount" local:MoneyBox.Mask="True" FontSize="22" FontWeight="SemiBold" Padding="44,6,10,6" Tag="0,00"
                                              PreviewKeyDown="Form_KeyDown" TextChanged="TxAmount_Changed" AutomationProperties.Name="{local:Tr 'Valor'}"/>
                                     <TextBlock x:Name="TxAmountSymbol" Text="R$" Foreground="{StaticResource Text2}" FontSize="16" VerticalAlignment="Center" Margin="13,0,0,0" IsHitTestVisible="False"/>
                                 </Grid>
@@ -452,7 +452,7 @@
                             </StackPanel>
                             <StackPanel Style="{StaticResource Field}">
                                 <TextBlock Text="{local:Tr 'Saldo inicial'}" Style="{StaticResource FieldLabel}"/>
-                                <TextBox x:Name="AccInitial" Tag="0,00" PreviewKeyDown="AccForm_KeyDown"/>
+                                <TextBox x:Name="AccInitial" local:MoneyBox.Mask="True" local:MoneyBox.AllowNegative="True" Tag="0,00" PreviewKeyDown="AccForm_KeyDown"/>
                                 <TextBlock x:Name="AccError" Foreground="{StaticResource Danger}" FontSize="12" Margin="0,6,0,0" Visibility="Collapsed"/>
                             </StackPanel>
                             <StackPanel Style="{StaticResource Field}">
@@ -488,7 +488,7 @@
                         <TextBlock x:Name="CheckAccount" FontSize="15" FontWeight="SemiBold"/>
                         <TextBlock x:Name="CheckCurrent" Style="{StaticResource Muted}" FontSize="13" Margin="0,4,0,18"/>
                         <TextBlock Text="{local:Tr 'Saldo real (do banco ou da carteira)'}" Style="{StaticResource FieldLabel}"/>
-                        <TextBox x:Name="CheckReal" FontSize="18" Tag="0,00" TextChanged="CheckReal_Changed" PreviewKeyDown="CheckForm_KeyDown"/>
+                        <TextBox x:Name="CheckReal" local:MoneyBox.Mask="True" local:MoneyBox.AllowNegative="True" FontSize="18" Tag="0,00" TextChanged="CheckReal_Changed" PreviewKeyDown="CheckForm_KeyDown"/>
                         <TextBlock x:Name="CheckDiff" Style="{StaticResource Muted}" FontSize="13" Margin="0,10,0,0" TextWrapping="Wrap"/>
                     </StackPanel>
                 </DockPanel>

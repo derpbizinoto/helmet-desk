@@ -74,13 +74,22 @@ FUNÇÕES
                         Para voltar a perguntar: Configurações > Confirmar antes de excluir.
   • Barra lateral ..... botão ao lado do nome (ou Ctrl+B) recolhe para só ícones — passe o mouse
                         para ver o nome. Aberta, arraste a linha da borda para mudar a largura.
+  • Pesquisar tudo .... campo no topo da barra lateral (ou Ctrl+K): acha notas, tarefas, lançamentos
+                        das Finanças e, se o painel estiver ligado, conteúdos. Maiúsculas e acentos não
+                        importam ("acai" acha "Açaí") e todas as palavras digitadas precisam aparecer.
+                        Nas Finanças, busca descrição, observação, categoria, conta e valor ("150").
+                        Setas escolhem, Enter abre, Esc fecha. Abrir um lançamento leva ao mês dele.
+                        O "Buscar…" das páginas Notas e Tarefas (Ctrl+F) continua filtrando só a lista.
 
 FINANÇAS (barra lateral, abaixo de Calendário)
   Controle manual: nada é importado nem sincronizado com banco.
   • Topo ........... ‹ › troca o mês. Entradas e Saídas do mês (pagos + pendentes, sem transferências
                      e ajustes), Saldo atual (saldo inicial + lançamentos PAGOS, contas arquivadas fora)
                      e Previsto no fim do mês (saldo atual + pendentes até o último dia, vencidos inclusive).
-  • Novo lançamento (botão ou Ctrl+N no painel): o foco começa no valor; aceita 1234,56 · 1.234,56 · R$ 50 (ou o símbolo da moeda escolhida).
+  • Novo lançamento (botão ou Ctrl+N no painel): o foco começa no valor. Digite só os números: os dois
+                     últimos são os centavos, sem vírgula (1 5 0 0 → 15,00). Backspace apaga o último
+                     dígito. Colar "1.234,56" ou "R$ 50" também funciona. No saldo inicial da conta e em
+                     "Conferir saldo", a tecla "-" deixa o valor negativo.
                      Data = hoje, conta = a última usada, Enter salva. Data futura vira "pendente".
                      Ao repetir uma descrição já usada, o app sugere valor, categoria e conta do último igual.
                      Mais opções: Pago/pendente, Parcelas (o valor é o TOTAL; a última parcela leva os
@@ -143,7 +152,8 @@ BANDEJA E INICIALIZAÇÃO
   • Lembretes: tarefas com horário mostram uma notificação na hora marcada.
 
 ATALHOS
-  Ctrl+N  nova nota/tarefa     Ctrl+F  buscar     Ctrl+B  recolher/expandir barra lateral
+  Ctrl+N  nova nota/tarefa     Ctrl+F  buscar na página     Ctrl+K  pesquisar tudo
+  Ctrl+B  recolher/expandir barra lateral
   Esc     fecha o editor (ou cancela a confirmação de exclusão)
 
 TEMA (Configurações > Geral > Tema)
