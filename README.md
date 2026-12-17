@@ -22,9 +22,9 @@ Notes, tasks, calendar, personal finances and social media content in one place,
 - **Two languages**: English and Brazilian Portuguese.
 - **Automatic updates**: tells you when a new version is ready and installs it in one click.
 
-| Calendar | Finances | Statistics | Content |
-|---|---|---|---|
-| ![Calendar](docs/screenshots/en/classic/calendario.png) | ![Finances](docs/screenshots/en/classic/financas.png) | ![Statistics](docs/screenshots/en/classic/estatisticas.png) | ![Content](docs/screenshots/en/classic/conteudo.png) |
+| Search | Calendar | Finances | Statistics | Content |
+|---|---|---|---|---|
+| ![Search everything (Ctrl+K)](docs/screenshots/en/classic/pesquisa.png) | ![Calendar](docs/screenshots/en/classic/calendario.png) | ![Finances](docs/screenshots/en/classic/financas.png) | ![Statistics](docs/screenshots/en/classic/estatisticas.png) | ![Content](docs/screenshots/en/classic/conteudo.png) |
 
 ### Violet Aero theme
 
@@ -35,8 +35,8 @@ Besides the Classic dark look, there's the Violet Aero theme: purple glass over 
 | ![Today, Violet Aero theme](docs/screenshots/en/aero/hoje.png) | ![Calendar, Violet Aero theme](docs/screenshots/en/aero/calendario.png) |
 | **Finances** | **Statistics** |
 | ![Finances, Violet Aero theme](docs/screenshots/en/aero/financas.png) | ![Statistics, Violet Aero theme](docs/screenshots/en/aero/estatisticas.png) |
-| **Content** | |
-| ![Content, Violet Aero theme](docs/screenshots/en/aero/conteudo.png) | |
+| **Content** | **Search** |
+| ![Content, Violet Aero theme](docs/screenshots/en/aero/conteudo.png) | ![Search everything, Violet Aero theme](docs/screenshots/en/aero/pesquisa.png) |
 
 ## Language and currency
 

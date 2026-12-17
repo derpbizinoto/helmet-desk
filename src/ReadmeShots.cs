@@ -11,7 +11,7 @@ namespace HelmetDesk
         /// <summary>
         /// Developer aid: the README screenshots (run with --readme-shots &lt;folder&gt; on an empty HELMETDESK_DATA folder,
         /// with HELMETDESK_LANG and HELMETDESK_THEME set). Fills tidy sample data in the current language and saves
-        /// hoje/calendario/financas/estatisticas/conteudo.png (plus two Settings captures for checking). Never run it on real data: the sample data is saved.
+        /// hoje/calendario/financas/estatisticas/conteudo/pesquisa.png (plus two Settings captures for checking). Never run it on real data: the sample data is saved.
         /// </summary>
         public async Task ReadmeShots(string dir)
         {
@@ -140,6 +140,20 @@ namespace HelmetDesk
             FinanceView.SetPeriod(6);
             await Shot("estatisticas");
             NavContent.IsChecked = true; await Shot("conteudo");
+
+            // global search (Ctrl+K) open over the Today page; the popup is its own window, drawn on top by Snapshots.Save
+            NavToday.IsChecked = true;
+            Activate();
+            GlobalSearch.Focus();
+            GlobalSearch.Text = S("vídeo", "video");
+            ShowGlobalResults();
+            GlobalSearchPopup.IsOpen = true;
+            await Snapshots.Idle(Dispatcher);
+            await Task.Delay(250);
+            await Snapshots.Idle(Dispatcher);
+            Snapshots.Save(this, Path.Combine(dir, "pesquisa.png"), GlobalSearchPopup);
+            GlobalSearchPopup.IsOpen = false;
+            GlobalSearch.Text = "";
             NavSettings.IsChecked = true; await Shot("configuracoes");
             await Snapshots.Idle(Dispatcher); SettingsView.ScrollToVerticalOffset(SettingsView.ScrollableHeight - 380); await Shot("configuracoes-2");
         }

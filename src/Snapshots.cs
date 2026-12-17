@@ -16,7 +16,10 @@ namespace HelmetDesk
     /// <summary>Developer aid: renders windows to PNG (run with --snapshot &lt;folder&gt;).</summary>
     public static class Snapshots
     {
-        public static void Save(Window w, string file)
+        public static void Save(Window w, string file) => Save(w, file, null);
+
+        /// <summary>Like <see cref="Save(Window, string)"/>, with an open popup (its own window) drawn on top where it sits on screen.</summary>
+        public static void Save(Window w, string file, System.Windows.Controls.Primitives.Popup overlay)
         {
             if (w.Content is not FrameworkElement root) return;
             root.UpdateLayout();
@@ -29,6 +32,17 @@ namespace HelmetDesk
             rtb.Render(dv);
             // the window's template root also holds the adorner layer (fading ghosts of removed items/panels)
             rtb.Render(VisualTreeHelper.GetChildrenCount(w) > 0 ? (Visual)VisualTreeHelper.GetChild(w, 0) : root);
+            if (overlay?.IsOpen == true && overlay.Child is FrameworkElement pop && PresentationSource.FromVisual(pop) != null)
+            {
+                pop.UpdateLayout();
+                var scale = PresentationSource.FromVisual(root).CompositionTarget.TransformFromDevice;
+                var at = scale.Transform((Point)(pop.PointToScreen(new Point(0, 0)) - root.PointToScreen(new Point(0, 0))));
+                var layer = new DrawingVisual();
+                using (var dc = layer.RenderOpen())
+                    dc.DrawRectangle(new VisualBrush(pop) { Stretch = Stretch.None, AlignmentX = AlignmentX.Left, AlignmentY = AlignmentY.Top },
+                        null, new Rect(at.X, at.Y, pop.ActualWidth, pop.ActualHeight));
+                rtb.Render(layer);
+            }
             var enc = new PngBitmapEncoder();
             enc.Frames.Add(BitmapFrame.Create(rtb));
             Directory.CreateDirectory(Path.GetDirectoryName(file));

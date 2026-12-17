@@ -22,9 +22,9 @@ Notas, tarefas, calendário, finanças pessoais e conteúdo para redes sociais n
 - **Dois idiomas**: português do Brasil e inglês.
 - **Atualização automática**: avisa quando há uma versão nova e instala com um clique.
 
-| Calendário | Finanças | Estatísticas | Conteúdo |
-|---|---|---|---|
-| ![Calendário](docs/screenshots/pt-BR/classic/calendario.png) | ![Finanças](docs/screenshots/pt-BR/classic/financas.png) | ![Estatísticas](docs/screenshots/pt-BR/classic/estatisticas.png) | ![Conteúdo](docs/screenshots/pt-BR/classic/conteudo.png) |
+| Pesquisa | Calendário | Finanças | Estatísticas | Conteúdo |
+|---|---|---|---|---|
+| ![Pesquisar tudo (Ctrl+K)](docs/screenshots/pt-BR/classic/pesquisa.png) | ![Calendário](docs/screenshots/pt-BR/classic/calendario.png) | ![Finanças](docs/screenshots/pt-BR/classic/financas.png) | ![Estatísticas](docs/screenshots/pt-BR/classic/estatisticas.png) | ![Conteúdo](docs/screenshots/pt-BR/classic/conteudo.png) |
 
 ### Tema Violet Aero
 
@@ -35,8 +35,8 @@ Além do visual escuro Clássico, há o tema Violet Aero: vidro roxo sobre um fu
 | ![Hoje, tema Violet Aero](docs/screenshots/pt-BR/aero/hoje.png) | ![Calendário, tema Violet Aero](docs/screenshots/pt-BR/aero/calendario.png) |
 | **Finanças** | **Estatísticas** |
 | ![Finanças, tema Violet Aero](docs/screenshots/pt-BR/aero/financas.png) | ![Estatísticas, tema Violet Aero](docs/screenshots/pt-BR/aero/estatisticas.png) |
-| **Conteúdo** | |
-| ![Conteúdo, tema Violet Aero](docs/screenshots/pt-BR/aero/conteudo.png) | |
+| **Conteúdo** | **Pesquisa** |
+| ![Conteúdo, tema Violet Aero](docs/screenshots/pt-BR/aero/conteudo.png) | ![Pesquisar tudo, tema Violet Aero](docs/screenshots/pt-BR/aero/pesquisa.png) |
 
 ## Idioma e moeda
 
