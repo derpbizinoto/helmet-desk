@@ -252,7 +252,7 @@
 
                     <!-- global search (Ctrl+K): notes, tasks, finances and content; results in a popup (MainWindow.Search.cs) -->
                     <Grid x:Name="GlobalSearchRow" DockPanel.Dock="Top" Margin="0,0,0,14" local:Ui.WideOnly="True">
-                        <TextBox x:Name="GlobalSearch" Tag="{local:Tr 'Pesquisar tudo… (Ctrl+K)'}" Padding="32,7,10,7"
+                        <TextBox x:Name="GlobalSearch" Tag="{local:Tr 'Pesquisar... (CTRL+K)'}" Padding="32,7,10,7"
                                  TextChanged="GlobalSearch_Changed" PreviewKeyDown="GlobalSearch_KeyDown" GotKeyboardFocus="GlobalSearch_GotFocus"
                                  AutomationProperties.Name="{local:Tr 'Pesquisar notas, tarefas e finanças'}"/>
                         <local:Icon Data="{StaticResource I.Search}" Foreground="{StaticResource Text2}" Width="14" Height="14"

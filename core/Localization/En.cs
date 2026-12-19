@@ -736,7 +736,7 @@ namespace HelmetDesk.Core
             ["Esteira de produção para redes sociais, da ideia à publicação. Ao desligar, o painel sai da barra lateral e seus conteúdos continuam guardados."] = "Production pipeline for social media, from idea to published. When turned off, the panel leaves the sidebar and your content stays saved.",
 
             // ---------- global search (sidebar, Ctrl+K) ----------
-            ["Pesquisar tudo… (Ctrl+K)"] = "Search everything… (Ctrl+K)",
+            ["Pesquisar... (CTRL+K)"] = "Search... (CTRL+K)",
             ["Pesquisar tudo (Ctrl+K)"] = "Search everything (Ctrl+K)",
             ["Pesquisar notas, tarefas e finanças"] = "Search notes, tasks and finances",
             ["NOTAS"] = "NOTES",
