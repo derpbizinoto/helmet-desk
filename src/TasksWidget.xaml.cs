@@ -36,11 +36,14 @@ namespace HelmetDesk
             Store.Data.Items.CollectionChanged += OnItemsChanged;
 
             SourceInitialized += (s, e) => Native.Round(this);
+            Native.FitMaximized(this);
             LocationChanged += (s, e) => SaveState();
             SizeChanged += (s, e) => SaveState();
+            // closed from outside (Alt+F4, Windows): same bookkeeping as the X button. Calling Close() again from inside
+            // Closing throws, so the close just goes ahead here.
             Closing += (s, e) =>
             {
-                if (!_closingByCode && !App.Current.IsExiting) { e.Cancel = true; CloseWidget(); }
+                if (!_closingByCode && !App.Current.IsExiting) { _closingByCode = true; Forget(); }
             };
             Closed += (s, e) =>
             {
@@ -82,10 +85,17 @@ namespace HelmetDesk
 
         public void CloseWidget()
         {
+            if (_closingByCode) return; // already closing
+            _closingByCode = true;
+            Forget();
+            Close();
+        }
+
+        /// <summary>Saves position/size and turns the widget off in the settings.</summary>
+        private void Forget()
+        {
             SaveState();
             Store.Data.Settings.TasksWidget = false;
-            _closingByCode = true;
-            Close();
         }
 
         private void Close_Click(object sender, RoutedEventArgs e) => CloseWidget();

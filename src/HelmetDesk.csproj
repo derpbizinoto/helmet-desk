@@ -12,7 +12,7 @@
     <ApplicationIcon>Assets\icon.ico</ApplicationIcon>
     <Product>Helmet Desk</Product>
     <AssemblyTitle>Helmet Desk</AssemblyTitle>
-    <Version>1.3.0</Version>
+    <Version>1.3.1</Version>
     <SatelliteResourceLanguages>pt-BR</SatelliteResourceLanguages>
     <!-- Windows x64 only, using the installed .NET runtime. Without this, publish copies SkiaSharp's natives for
          every platform (osx/arm64/x86) plus ~95 MB debug symbols each into app\runtimes (~330 MB). -->
@@ -23,7 +23,7 @@
     <EnableDefaultApplicationDefinition>false</EnableDefaultApplicationDefinition>
   </PropertyGroup>
 
-  <!-- Developer tooling (the selftest, selftest-restart, snapshot and readme-shots command-line modes; Snapshots*.cs,
+  <!-- Developer tooling (the selftest, selftest-restart, snapshot, readme-shots and soak command-line modes; Snapshots*.cs,
        ReadmeShots.cs): compiled only when DevTools is true, which is the default in Debug. Release leaves it out;
        -p:DevTools=true turns it on in any configuration. build-release.ps1 refuses a package that still contains it. -->
   <PropertyGroup>

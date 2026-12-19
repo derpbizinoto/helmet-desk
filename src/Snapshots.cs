@@ -355,6 +355,7 @@ namespace HelmetDesk
             await ContentTests(Check);
             await AttachTests(Check);
             await MotionTests(Check);
+            await WindowTests(Check);
             return log.ToString();
         }
 

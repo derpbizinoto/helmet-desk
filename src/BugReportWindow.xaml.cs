@@ -32,6 +32,7 @@ namespace HelmetDesk
                 TitleBox.Text = T("O Helmet Desk apresentou um erro");
             }
             SourceInitialized += (s, e) => Native.Round(this);
+            Native.FitMaximized(this);
             Loaded += (s, e) => { TitleBox.Focus(); TitleBox.SelectAll(); };
             PreviewKeyDown += (s, e) => { if (e.Key == Key.Escape && !_busy) { Back_Click(null, null); e.Handled = true; } };
         }

@@ -65,6 +65,7 @@ namespace HelmetDesk
 
             LoadBounds();
             SourceInitialized += (s, e) => Native.Round(this);
+            Native.FitMaximized(this);
             StateChanged += OnStateChanged;
             Closing += OnClosing;
             PreviewKeyDown += OnKey;
@@ -80,7 +81,7 @@ namespace HelmetDesk
             NavToday.IsChecked = true;
 
             // content fades in when the window appears (first open, or back from the tray)
-            IsVisibleChanged += (s, e) => { if (IsVisible) Motion.Enter(Root, duration: Motion.Base); };
+            IsVisibleChanged += (s, e) => { if (IsVisible) { Motion.Enter(Root, duration: Motion.Base); CheckBlankSoon(); } };
             NavList.SizeChanged += (s, e) => MoveNavMarker(CheckedNav, animate: false);
         }
 
@@ -106,6 +107,40 @@ namespace HelmetDesk
             Motion.MoveTo(NavMarker, y, animate);
         }
 
+        // ================= blank window recovery =================
+
+        private DispatcherTimer _blankTimer;
+        private DateTime _blankChecked;
+
+        /// <summary>A moment after the window appears or changes page (at most once a minute for pages), makes sure Windows is
+        /// really showing it. If the graphics card failed to draw it (only the background color on screen), the app switches to
+        /// drawing without the card until it is restarted, instead of staying unusable.</summary>
+        private void CheckBlankSoon(bool pageChange = false)
+        {
+            if (pageChange && DateTime.UtcNow - _blankChecked < TimeSpan.FromMinutes(1)) return;
+            if (RenderOptions.ProcessRenderMode == System.Windows.Interop.RenderMode.SoftwareOnly) return;
+            if (_blankTimer == null)
+            {
+                _blankTimer = new DispatcherTimer(DispatcherPriority.Background) { Interval = TimeSpan.FromMilliseconds(1200) };
+                _blankTimer.Tick += (s, e) => { _blankTimer.Stop(); RecoverIfBlank(); };
+            }
+            _blankTimer.Stop();
+            _blankTimer.Start();
+        }
+
+        /// <returns>true when the window was blank and the recovery ran.</returns>
+        internal bool RecoverIfBlank()
+        {
+            _blankChecked = DateTime.UtcNow;
+            try { if (!Native.LooksBlank(this)) return false; }
+            catch (Exception ex) { Log.Warn("verificação da janela falhou", ex); return false; }
+            Log.Warn($"Janela em branco (opacidade {Root.Opacity:0.##}, estado {WindowState}): desenhando sem a placa de vídeo até reiniciar");
+            Motion.Clear(Root);
+            RenderOptions.ProcessRenderMode = System.Windows.Interop.RenderMode.SoftwareOnly;
+            InvalidateVisual();
+            return true;
+        }
+
         // ================= window chrome =================
 
         private void Min_Click(object s, RoutedEventArgs e) => WindowState = WindowState.Minimized;
@@ -115,10 +150,9 @@ namespace HelmetDesk
 
         private void OnStateChanged(object sender, EventArgs e)
         {
-            // Maximized borderless windows overflow the screen by the resize border.
-            Root.Margin = WindowState == WindowState.Maximized ? new Thickness(7) : new Thickness(0);
+            // (a maximized window stays inside the screen: Native.FitMaximized)
             MaxIcon.Data = Ui.Geo(WindowState == WindowState.Maximized ? "I.Restore" : "I.Max");
-            if (WindowState != WindowState.Minimized) RestoreState = WindowState;
+            if (WindowState != WindowState.Minimized) { RestoreState = WindowState; CheckBlankSoon(); }
             else if (Store.Data.Settings.MinimizeToTray)
             {
                 // Hide while still minimized; ShowMain un-minimizes after showing. (Changing the state of a hidden
@@ -213,6 +247,7 @@ namespace HelmetDesk
                 int dir = Math.Sign(Array.IndexOf(ViewOrder, _view) - Array.IndexOf(ViewOrder, prev));
                 Motion.Enter(CurrentView, dy: dir * Motion.Shift);
                 Motion.Enter(PageHead, dy: dir * Motion.ShiftSmall);
+                CheckBlankSoon(pageChange: true);
             }
         }
 

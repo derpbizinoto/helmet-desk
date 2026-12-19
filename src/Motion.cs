@@ -128,6 +128,21 @@ namespace HelmetDesk
             target.BeginAnimation(dp, a, HandoffBehavior.SnapshotAndReplace);
         }
 
+        /// <summary>Safety net for transitions that start or end invisible: WPF only advances animations while it is drawing frames, so
+        /// if drawing pauses (screen off, graphics driver restarting) the element could stay at opacity 0. Well after the
+        /// transition should be over, if it is still the current one, the element is put at rest anyway.</summary>
+        private static void Guard(UIElement el, Duration d, Action finish)
+        {
+            if (!_active.TryGetValue(el, out var map) || !map.TryGetValue(UIElement.OpacityProperty, out var token)) return;
+            var t = new System.Windows.Threading.DispatcherTimer { Interval = d.TimeSpan + TimeSpan.FromMilliseconds(600) };
+            t.Tick += (s, e) =>
+            {
+                t.Stop();
+                if (map.TryGetValue(UIElement.OpacityProperty, out var cur) && cur == token) finish();
+            };
+            t.Start();
+        }
+
         private static void Forget(object target, DependencyProperty dp)
         {
             if (_active.TryGetValue(target, out var map)) map.Remove(dp);
@@ -158,6 +173,7 @@ namespace HelmetDesk
             if (origin.HasValue) el.RenderTransformOrigin = origin.Value;
             CacheDuring(el);
             Run(el, UIElement.OpacityProperty, Anim(0, null, d, EaseOut), () => Uncache(el));
+            Guard(el, d, () => Clear(el));
             if (Reduced) { ResetMove(fx); return; }
             fx.T.X = fx.T.Y = 0; fx.S.ScaleX = fx.S.ScaleY = 1;
             if (dx != 0) Run(fx.T, TranslateTransform.XProperty, Anim(dx, 0, d, EaseOut)); else fx.T.BeginAnimation(TranslateTransform.XProperty, null);
@@ -189,11 +205,13 @@ namespace HelmetDesk
             if (el.GetValue(SavedHitProperty) == null) el.SetValue(SavedHitProperty, el.IsHitTestVisible);
             el.IsHitTestVisible = false;
             CacheDuring(el);
-            Run(el, UIElement.OpacityProperty, Anim(null, 0, d, EaseIn), () =>
+            void Finish()
             {
                 done?.Invoke();
                 Clear(el);
-            });
+            }
+            Run(el, UIElement.OpacityProperty, Anim(null, 0, d, EaseIn), Finish);
+            Guard(el, d, () => { Forget(el, UIElement.OpacityProperty); Finish(); });
             if (Reduced) return;
             if (dx != 0) fx.T.BeginAnimation(TranslateTransform.XProperty, Anim(null, dx, d, EaseIn));
             if (dy != 0) fx.T.BeginAnimation(TranslateTransform.YProperty, Anim(null, dy, d, EaseIn));

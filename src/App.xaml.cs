@@ -100,6 +100,17 @@ namespace HelmetDesk
                 }), DispatcherPriority.ApplicationIdle);
             }
 
+            if (ArgValue(e.Args, "--soak") is string soakFile)
+            {
+                MainWin.Show();
+                MainWin.Dispatcher.BeginInvoke(new Action(async () =>
+                {
+                    try { await MainWin.Soak(soakFile); }
+                    catch (Exception ex) { System.IO.File.AppendAllText(soakFile, "EXCEPTION " + ex); }
+                    ExitApp();
+                }), DispatcherPriority.ApplicationIdle);
+            }
+
             if (ArgValue(e.Args, "--snapshot") is string snapDir)
             {
                 var dir = snapDir;
@@ -157,7 +168,7 @@ namespace HelmetDesk
         // ---------- automated runs (self-test, screenshots): only in DevTools builds (see HelmetDesk.csproj) ----------
 
 #if DEVTOOLS
-        private static readonly string[] AutomationArgs = { "--selftest", "--snapshot", "--readme-shots", "--selftest-restart" };
+        private static readonly string[] AutomationArgs = { "--selftest", "--snapshot", "--readme-shots", "--selftest-restart", "--soak" };
 
         /// <summary>Started by a tool, not a person: no dialogs on screen, no crash report offer, no update check.</summary>
         public static bool IsAutomation { get; } = Environment.GetCommandLineArgs().Any(a => AutomationArgs.Contains(a));
@@ -376,6 +387,7 @@ namespace HelmetDesk
 
         public void SyncStartupRegistration()
         {
+            if (IsAutomation) return; // a test run must not touch the real "start with Windows" entry
             try
             {
                 using var key = Registry.CurrentUser.OpenSubKey(RunKey, true) ?? Registry.CurrentUser.CreateSubKey(RunKey);

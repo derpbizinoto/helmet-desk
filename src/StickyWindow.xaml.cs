@@ -38,6 +38,7 @@ namespace HelmetDesk
             WindowStartupLocation = WindowStartupLocation.Manual;
 
             SourceInitialized += (s, e) => Native.Round(this);
+            Native.FitMaximized(this);
             LocationChanged += (s, e) => SaveState();
             SizeChanged += (s, e) => SaveState();
             // closed from outside (Alt+F4, Windows, code calling Close): do the same bookkeeping as the X button.
